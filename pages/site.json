@@ -16,5 +16,12 @@
     "article": "TEST",
     "about": "TEST",
     "404": "TECH NOTES · 404 · LOST IN THE DEEP"
+  },
+  "subtitle": {
+    "home": "",
+    "posts": "",
+    "article": "在深海里，写一点代码。把复杂的东西，慢慢讲清楚。",
+    "about": "",
+    "404": "这片海域没有这个页面。"
   }
 }

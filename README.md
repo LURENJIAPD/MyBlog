@@ -82,7 +82,7 @@ myblog/
 │     └─ 2015-exam.md
 ├─ pages/
 │  ├─ about.md         # 关于页正文，与文章分开
-│  └─ site.json        # 窗口栏、kicker、H1、跑马灯、介绍、版权
+│  └─ site.json        # 窗口栏、kicker、副标题、H1、跑马灯、介绍、版权
 ├─ scripts/
 │  ├─ build-posts.mjs  # 递归扫描 Markdown 并生成文章索引
 │  └─ watch-posts.mjs  # 监听文章和子目录，自动重建索引
@@ -172,11 +172,18 @@ npm run watch:posts
     "article": "文章页 kicker",
     "about": "关于页 kicker",
     "404": "404 页 kicker"
+  },
+  "subtitle": {
+    "home": "",
+    "posts": "",
+    "article": "文章页副标题",
+    "about": "",
+    "404": "404 页副标题"
   }
 }
 ```
 
-- 窗口栏标题和 kicker 按页面键维护；
+- 窗口栏标题、kicker 和副标题按页面键维护；
 - H1 使用 `name`；
 - 跑马灯使用 `marquee`；
 - 右侧栏标题、正文和页脚版权也来自同一份文件；
@@ -265,7 +272,7 @@ const backgrounds = [
 
 ## 自定义
 
-- **站点文案**：修改 `pages/site.json`，统一维护窗口栏、kicker、H1、跑马灯、介绍和版权。
+- **站点文案**：修改 `pages/site.json`，统一维护窗口栏、kicker、副标题、H1、跑马灯、介绍和版权。
 - **关于页正文**：只修改 `pages/about.md`，不要放进 `posts/`；页面会直接渲染这份 Markdown。
 - **头像**：替换 `images/avatar-480.jpg`，并保留文件名；原始头像为 `images/avatar.jpg`。
 - **联系信息**：把 `pages/about.md` 里的 GitHub 和邮箱替换成你的真实地址。

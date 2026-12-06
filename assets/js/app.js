@@ -22,6 +22,9 @@
       document.querySelectorAll("[data-kicker]").forEach((el) => {
         el.textContent = data.kicker[page];
       });
+      document.querySelectorAll("[data-subtitle]").forEach((el) => {
+        el.textContent = data.subtitle[page];
+      });
       document.querySelectorAll("[data-site-heading]").forEach((el) => {
         el.textContent = data.name;
       });
