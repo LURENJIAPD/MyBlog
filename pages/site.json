@@ -1,0 +1,20 @@
+{
+  "name": "陆仁贾PD",
+  "text": "测试！",
+  "marquee": "欢迎来到陆仁贾PD的技术博客 欢迎来到陆仁贾PD的技术博客 欢迎来到陆仁贾PD的技术博客 欢迎来到陆仁贾PD的技术博客",
+  "copyright": "Copyright©LuRenjiaPD",
+  "windowTitle": {
+    "home": "测试",
+    "posts": "文章归档",
+    "article": "文章正文",
+    "about": "关于",
+    "404": "404 - 这片海域没有这个页面 - Internet Explorer"
+  },
+  "kicker": {
+    "home": "TEST",
+    "posts": "TEST",
+    "article": "TEST",
+    "about": "TEST",
+    "404": "TECH NOTES · 404 · LOST IN THE DEEP"
+  }
+}

@@ -1,0 +1,1114 @@
+/* ============================================================
+   AERO WEB 2004—2009 — glossy old-web foundations
+   Fixed widths, dense sidebars, glass panels, aqua gradients,
+   reflective buttons, and Chinese UI type.
+   ============================================================ */
+
+.aero-old-page {
+  --aero-ink: #0a3b49;
+  --aero-soft: #456f79;
+  --aero-faint: #77979d;
+  --aero-aqua: #2bc5e4;
+  --aero-deep: #076a86;
+  --aero-lime: #a6e466;
+  --aero-pink: #ff8bbe;
+  --aero-line: rgba(255, 255, 255, 0.85);
+  --aero-shell: 960px;
+  --aero-side: 252px;
+  min-height: 100vh;
+  padding: 20px 8px 40px;
+  color: var(--aero-ink);
+  background-color: #9adff0;
+  background-image:
+    radial-gradient(900px 520px at 78% 0%, rgba(255, 255, 255, 0.9), transparent 60%),
+    linear-gradient(180deg, #83d8ed, #ccf4fb 50%, #b5e5c3);
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Noto Sans SC",
+    "Hiragino Sans GB", Tahoma, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.aero-old-page .grain {
+  display: none;
+}
+
+.aero-old-page h1,
+.aero-old-page h2,
+.aero-old-page h3,
+.aero-old-page h4 {
+  margin: 0 0 7px;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+}
+
+.aero-old-page h1 {
+  font-size: 30px;
+}
+
+.aero-old-page h2 {
+  font-size: 18px;
+}
+
+.aero-old-page h3 {
+  font-size: 14px;
+}
+
+.aero-old-page p {
+  margin: 0 0 8px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.aero-old-page ul,
+.aero-old-page ol {
+  margin: 5px 0 9px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.aero-old-page ol {
+  list-style: decimal;
+}
+
+.aero-old-page li {
+  margin-bottom: 3px;
+}
+
+.aero-old-page a {
+  color: #056d8c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.aero-old-page a:visited {
+  color: #75559a;
+}
+
+.aero-old-page a:hover {
+  color: #d84f78;
+  background: #ffffcc;
+}
+
+.aero-old-page a:focus-visible {
+  outline: 2px solid #0a7d9a;
+  outline-offset: 2px;
+}
+
+.aero-old-page img,
+.aero-old-page svg {
+  max-width: 100%;
+}
+
+.aero-old-page hr {
+  height: 1px;
+  margin: 10px 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, #7bc4d3, transparent);
+}
+
+.aero-old-page small {
+  font-size: 0.85em;
+}
+
+.aero-old-page code,
+.aero-old-page .mono {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+/* ---------------- shell ---------------- */
+
+.aero-shell {
+  position: relative;
+  width: var(--aero-shell);
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 13px;
+  background: rgba(246, 254, 255, 0.86);
+  box-shadow: 0 30px 75px rgba(3, 67, 86, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.aero-windowbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 31px;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+  color: #1e6274;
+  background: linear-gradient(180deg, #f3feff, #c8f1fa 58%, #a7e3f1);
+  font-size: 11px;
+}
+
+.aero-windowbar::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: radial-gradient(circle at 33% 28%, #ffffff 0 8%, #42cae5 30%, #076b87 100%);
+  box-shadow: 0 1px 3px rgba(5, 77, 94, 0.25);
+}
+
+.aero-windowbar-title {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+
+.aero-windowbar-buttons {
+  display: flex;
+  gap: 3px;
+  letter-spacing: 0;
+}
+
+.aero-windowbar-buttons span {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 17px;
+  border: 1px solid #ffffff;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ffffff, #c6eaf3);
+  color: #376772;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* ---------------- banner ---------------- */
+
+.aero-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 22px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+  color: #f2feff;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.55), transparent 34%),
+    linear-gradient(135deg, #08718c 0%, #1aa8c8 38%, #55d7ea 68%, #b8f6ff 100%);
+}
+
+.aero-banner::before {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  right: -40px;
+  top: -78px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.75), transparent 68%);
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.aero-banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.18));
+  pointer-events: none;
+}
+
+.aero-banner > :not(.aero-bubbles) {
+  position: relative;
+  z-index: 2;
+}
+
+.aero-banner h1 {
+  margin: 2px 0 4px;
+  color: #ffffff;
+  font-size: clamp(24px, 3.6vw, 34px);
+  text-shadow: 0 2px 0 #08647e, 0 0 18px rgba(180, 252, 255, 0.55);
+}
+
+.aero-banner p {
+  margin: 0;
+  color: #dbfbff;
+  font-size: 12px;
+}
+
+.aero-banner .aero-kicker {
+  margin-bottom: 4px;
+  color: #cefaff;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.aero-banner--light {
+  color: #0a5266;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.9), transparent 35%),
+    linear-gradient(135deg, #e1fbff, #a9eafa 55%, #d6f7c7);
+}
+
+.aero-banner--light h1 {
+  color: #07556a;
+  text-shadow: 0 1px 0 #ffffff, 0 0 18px rgba(255, 255, 255, 0.45);
+}
+
+.aero-banner--light p {
+  color: #2c6d7b;
+}
+
+.aero-banner--light .aero-kicker {
+  color: #4a8a96;
+}
+
+/* ---------------- navigation ---------------- */
+
+.aero-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 6px 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(180deg, #dcf9ff, #b3edf8 60%, #9adfee);
+}
+
+.aero-nav a {
+  padding: 5px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 4px;
+  color: #07566b;
+  background: linear-gradient(180deg, #ffffff 0%, #d9f8ff 44%, #7ddcef 51%, #28b7d6 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 6px rgba(5, 88, 106, 0.16);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.aero-nav a:hover {
+  color: #06495c;
+  background: linear-gradient(180deg, #ffffff, #e1fbff 45%, #95e6f5 52%, #39c4df);
+  text-decoration: none;
+}
+
+.aero-nav a.is-active {
+  color: #ffffff;
+  background: linear-gradient(180deg, #39b8d2, #0b7d99 52%, #075d75);
+  border-color: rgba(255, 255, 255, 0.65);
+  text-shadow: 0 1px 2px rgba(0, 57, 74, 0.45);
+}
+
+/* ---------------- layout ---------------- */
+
+.aero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--aero-side);
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+  background:
+    linear-gradient(180deg, rgba(244, 254, 255, 0.55), rgba(214, 246, 252, 0.46));
+}
+
+.aero-main {
+  min-width: 0;
+}
+
+.aero-sidebar {
+  min-width: 0;
+}
+
+/* ---------------- panels ---------------- */
+
+.aero-panel {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  color: #3f626c;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.9), rgba(231, 250, 255, 0.72));
+  box-shadow: 0 9px 22px rgba(4, 76, 95, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.aero-panel:last-child {
+  margin-bottom: 0;
+}
+
+.aero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  background: linear-gradient(180deg, #1590ae, #44c8de 58%, #0b7995);
+  font-size: 12px;
+  font-weight: 700;
+  text-shadow: 0 1px 1px rgba(0, 58, 74, 0.34);
+}
+
+.aero-panel-head::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: radial-gradient(circle at 32% 28%, #ffffff 0 9%, #8eecf8 28%, #1b9fbc 72%);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
+}
+
+.aero-panel-head > span:first-child {
+  flex: 1;
+}
+
+.aero-panel-head a {
+  color: #e8fdff;
+  font-size: 10px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.aero-panel-head .aero-meta {
+  color: rgba(236, 255, 255, 0.72);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+}
+
+.aero-panel-head a:hover {
+  color: #ffff99;
+  background: transparent;
+}
+
+.aero-panel-body {
+  padding: 10px 12px;
+}
+
+.aero-panel-body--flush {
+  padding: 0;
+}
+
+.aero-panel--soft {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(224, 249, 255, 0.55));
+}
+
+.aero-panel--lime {
+  background: linear-gradient(155deg, rgba(255, 255, 250, 0.9), rgba(235, 250, 205, 0.64));
+}
+
+.aero-panel--lime .aero-panel-head {
+  background: linear-gradient(180deg, #6a9e46, #9cd565 58%, #4e8a37);
+}
+
+.aero-panel--pink .aero-panel-head {
+  background: linear-gradient(180deg, #cf6998, #ff9ec8 58%, #b54e7e);
+}
+
+/* ---------------- type helpers ---------------- */
+
+.aero-kicker {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: #51828d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.aero-title {
+  margin: 0 0 5px;
+  color: #0b4f63;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.aero-subtitle {
+  margin: 0 0 9px;
+  color: #4e7882;
+  font-size: 12px;
+}
+
+.aero-meta {
+  color: #7a969d;
+  font-size: 10px;
+}
+
+.aero-meta span + span::before {
+  content: "·";
+  margin: 0 5px;
+  color: #aac0c4;
+}
+
+.aero-text {
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.aero-text p:last-child {
+  margin-bottom: 0;
+}
+
+.aero-more {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.aero-divider {
+  height: 1px;
+  margin: 9px 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, #99d5e0, transparent);
+}
+
+.aero-center {
+  text-align: center;
+}
+
+.aero-small {
+  font-size: 11px;
+}
+
+.aero-tiny {
+  color: #779197;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.aero-red {
+  color: #c04b50;
+}
+
+.aero-green {
+  color: #38814e;
+}
+
+.aero-blue {
+  color: #0c6e8b;
+}
+
+.aero-pink {
+  color: #c14f83;
+}
+
+/* ---------------- links, tags, buttons ---------------- */
+
+.aero-tag {
+  display: inline-block;
+  margin: 0 3px 4px 0;
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 999px;
+  color: #1c6a7b;
+  background: linear-gradient(180deg, #ffffff, #d5f7fe);
+  box-shadow: 0 1px 3px rgba(6, 85, 104, 0.1);
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.aero-tag:hover {
+  color: #06495b;
+  background: #ffffcc;
+}
+
+.aero-tag.is-active {
+  color: #ffffff;
+  background: linear-gradient(180deg, #20a4c1, #08738e);
+}
+
+.aero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 25px;
+  padding: 4px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-radius: 5px;
+  color: #064d61;
+  background: linear-gradient(180deg, #ffffff 0%, #d9f9ff 42%, #7bdcef 50%, #22b4d2 100%);
+  box-shadow: 0 3px 8px rgba(6, 88, 108, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+.aero-btn:hover {
+  color: #043e50;
+  background: linear-gradient(180deg, #ffffff, #e5fdff 42%, #9ae9f7 50%, #3cc7e0);
+  text-decoration: none;
+}
+
+.aero-btn:active {
+  box-shadow: inset 0 2px 4px rgba(5, 70, 88, 0.3);
+}
+
+.aero-btn--lime {
+  color: #2b4818;
+  background: linear-gradient(180deg, #fdfff2, #e8fbc0 43%, #a9e768 51%, #5aa33a);
+}
+
+.aero-btn--lime:hover {
+  color: #223a12;
+  background: linear-gradient(180deg, #ffffff, #efffce 43%, #b9f17a 51%, #65b040);
+}
+
+.aero-btn--pink {
+  color: #641f3f;
+  background: linear-gradient(180deg, #fff7fb, #ffd8eb 43%, #ff9fcb 51%, #d35b95);
+}
+
+.aero-btn--pink:hover {
+  color: #531732;
+  background: linear-gradient(180deg, #ffffff, #ffe4f1 43%, #ffb2d7 51%, #da6ba1);
+}
+
+.aero-btn--ghost {
+  color: #386b77;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(224, 249, 255, 0.6));
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgba(5, 82, 100, 0.1);
+}
+
+.aero-btn--small {
+  min-height: 21px;
+  padding: 2px 8px;
+  font-size: 10px;
+}
+
+.aero-side-btn {
+  display: block;
+  margin-bottom: 4px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 4px;
+  color: #0b5367;
+  background: linear-gradient(180deg, #ffffff, #d7f8ff 45%, #a1e6f3);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 4px rgba(5, 82, 100, 0.1);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.aero-side-btn:hover {
+  color: #07495b;
+  background: linear-gradient(180deg, #ffffff, #e4fdff 45%, #b7effa);
+  text-decoration: none;
+}
+
+/* ---------------- avatar and icons ---------------- */
+
+.aero-avatar {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 7px;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 27%, #ffffff 0 6%, transparent 22%),
+    linear-gradient(145deg, #90e9f7, #1caccb 55%, #076a87);
+  box-shadow: 0 7px 17px rgba(5, 79, 98, 0.28),
+    inset -7px -8px 13px rgba(3, 62, 81, 0.28), inset 4px 4px 8px rgba(255, 255, 255, 0.4);
+}
+
+.aero-avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.aero-avatar--lime {
+  background: radial-gradient(circle at 34% 27%, #ffffff 0 6%, transparent 22%),
+    linear-gradient(145deg, #e9ffb2, #9dde65 48%, #3f8d4c);
+}
+
+.aero-avatar--pink {
+  background: radial-gradient(circle at 34% 27%, #ffffff 0 6%, transparent 22%),
+    linear-gradient(145deg, #fff1fb, #ff9dcd 48%, #c64d87);
+}
+
+.aero-orb {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background:
+    radial-gradient(circle at 31% 24%, #ffffff 0 6%, rgba(255, 255, 255, 0.56) 13%, transparent 31%),
+    radial-gradient(circle at 40% 36%, #d9fdff 0%, #75e1f2 28%, #25b4d2 58%, #076b86 87%);
+  box-shadow: 0 18px 32px rgba(4, 70, 91, 0.32),
+    inset -14px -16px 25px rgba(3, 58, 81, 0.35),
+    inset 10px 10px 18px rgba(255, 255, 255, 0.38);
+}
+
+.aero-orb--lime {
+  background:
+    radial-gradient(circle at 31% 24%, #ffffff 0 6%, transparent 31%),
+    radial-gradient(circle at 40% 36%, #f3ffd5, #b0e96e 30%, #5aad49 65%, #2f703b 92%);
+}
+
+.aero-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 9px;
+  color: #ffffff;
+  background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.9), transparent 36%),
+    linear-gradient(145deg, #9aecf7, #2fbcd8 55%, #076b86);
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 9px rgba(5, 80, 99, 0.2);
+  font-size: 16px;
+}
+
+.aero-icon--lime {
+  background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.9), transparent 36%),
+    linear-gradient(145deg, #edffc7, #9edf68 55%, #438d46);
+}
+
+.aero-icon--pink {
+  background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.9), transparent 36%),
+    linear-gradient(145deg, #fff3fb, #ff9dca 55%, #bd4c7b);
+}
+
+/* ---------------- counters, badges, marquee ---------------- */
+
+.aero-old-page .old-counter {
+  padding: 2px;
+  border: 2px inset #ffffff;
+  background: #031014;
+}
+
+.aero-old-page .old-counter span {
+  width: 15px;
+  height: 20px;
+  color: #8dffc2;
+  border-color: #204b42;
+  background: #051917;
+  font-size: 0.74rem;
+  font-family: Consolas, "Courier New", monospace;
+  text-shadow: 0 0 4px rgba(141, 255, 194, 0.7);
+}
+
+.aero-counter-box {
+  text-align: center;
+}
+
+.aero-counter-box .old-counter {
+  justify-content: center;
+  margin: 3px auto;
+}
+
+.aero-counter-label {
+  display: block;
+  color: #597f88;
+  font-size: 10px;
+}
+
+.aero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+
+.aero-badge {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 31px;
+  padding: 2px;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  outline: 1px solid rgba(0, 53, 69, 0.2);
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.65), transparent 35%),
+    linear-gradient(180deg, #54d1e7, #087892);
+  box-shadow: 0 2px 4px rgba(4, 70, 86, 0.18);
+  font-size: 0.42rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.aero-badge--lime {
+  color: #2e4d1d;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.75), transparent 35%),
+    linear-gradient(180deg, #e8ffb8, #7fc355);
+}
+
+.aero-badge--pink {
+  color: #5c1f3f;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.75), transparent 35%),
+    linear-gradient(180deg, #ffe2f0, #ff92c4);
+}
+
+.aero-badge--silver {
+  color: #0b5066;
+  background:
+    radial-gradient(circle at 30% 20%, #ffffff, transparent 40%),
+    linear-gradient(180deg, #f6ffff, #bcdbe5);
+}
+
+.aero-badge--black {
+  color: #b4ffdb;
+  background: #062925;
+  border-color: #a9ffe0;
+}
+
+.aero-marquee {
+  overflow: hidden;
+  padding: 4px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  color: #0b5b70;
+  background: linear-gradient(180deg, #e6fcff, #c4f0f9);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.aero-marquee-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: aero-marquee 28s linear infinite;
+}
+
+.aero-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes aero-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------------- forms ---------------- */
+
+.aero-form label {
+  display: block;
+  margin: 5px 0 2px;
+  color: #3b6b76;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.aero-input,
+.aero-textarea,
+.aero-select {
+  width: 100%;
+  padding: 4px 7px;
+  border: 1px solid #83c7d5;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #134b59;
+  box-shadow: inset 0 1px 2px rgba(8, 77, 95, 0.12);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.aero-input:focus,
+.aero-textarea:focus,
+.aero-select:focus {
+  border-color: #159fbe;
+  box-shadow: 0 0 0 2px rgba(66, 201, 225, 0.22);
+}
+
+.aero-textarea {
+  resize: vertical;
+}
+
+.aero-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aero-form-row > * {
+  flex: 1 1 120px;
+}
+
+.aero-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.aero-status {
+  min-height: 1.3em;
+  margin-top: 5px;
+  color: #28744d;
+  font-size: 11px;
+}
+
+/* ---------------- picture frames ---------------- */
+
+.aero-photo {
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(5, 76, 93, 0.13);
+}
+
+.aero-photo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.aero-photo-caption {
+  display: block;
+  margin-top: 3px;
+  color: #6a858d;
+  font-size: 9px;
+  text-align: center;
+}
+
+.aero-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+/* ---------------- bubbles ---------------- */
+
+.aero-bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aero-bubble {
+  position: absolute;
+  display: block;
+  width: var(--s, 34px);
+  height: var(--s, 34px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background:
+    radial-gradient(circle at 31% 26%, rgba(255, 255, 255, 0.95) 0 6%, rgba(255, 255, 255, 0.35) 14%, transparent 33%),
+    rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.4);
+  opacity: var(--op, 0.55);
+  animation: aero-bubble-float var(--dur, 13s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes aero-bubble-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -16px, 0);
+  }
+}
+
+/* ---------------- footer ---------------- */
+
+.aero-footer {
+  padding: 10px 14px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  color: #4d7a84;
+  background: linear-gradient(180deg, rgba(228, 250, 255, 0.78), rgba(177, 232, 243, 0.62));
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+
+.aero-footer p {
+  margin: 0 0 4px;
+}
+
+.aero-footer a {
+  color: #0a657e;
+}
+
+.aero-footer .aero-badges {
+  margin: 6px 0;
+}
+
+.aero-footer .template-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  color: #729099;
+  font-size: 9.5px;
+}
+
+.aero-footer .template-credit a {
+  color: #0c708a;
+}
+
+/* ---------------- webring ---------------- */
+
+.aero-old-page .old-webring {
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(229, 249, 209, 0.7));
+  font-size: 10px;
+}
+
+.aero-old-page .old-webring-title {
+  color: #38735c;
+  font-size: 10px;
+}
+
+.aero-old-page .old-webring-links a {
+  border-radius: 3px;
+  color: #0a6076;
+  background: linear-gradient(180deg, #ffffff, #c9ecf4);
+  font-size: 9px;
+}
+
+/* ---------------- responsive ---------------- */
+
+@media (max-width: 940px) {
+  .aero-shell {
+    width: 100%;
+  }
+
+  .aero-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .aero-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .aero-sidebar .aero-panel {
+    margin-bottom: 0;
+  }
+
+  .aero-sidebar .aero-panel--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .aero-old-page {
+    padding: 8px 4px 24px;
+    font-size: 13px;
+  }
+
+  .aero-shell {
+    border-radius: 9px;
+  }
+
+  .aero-windowbar {
+    height: 27px;
+    font-size: 10px;
+  }
+
+  .aero-banner {
+    padding: 14px 13px 12px;
+  }
+
+  .aero-banner h1 {
+    font-size: 23px;
+  }
+
+  .aero-banner p {
+    font-size: 11px;
+  }
+
+  .aero-nav {
+    gap: 2px;
+    padding: 5px;
+  }
+
+  .aero-nav a {
+    flex: 1 1 30%;
+    padding: 5px 6px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .aero-layout {
+    padding: 7px;
+    gap: 8px;
+  }
+
+  .aero-panel-body {
+    padding: 8px 9px;
+  }
+
+  .aero-panel-head {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .aero-sidebar {
+    display: block;
+  }
+
+  .aero-sidebar .aero-panel {
+    margin-bottom: 8px;
+  }
+
+  .aero-photo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .aero-title {
+    font-size: 18px;
+  }
+
+  .aero-footer {
+    padding: 8px 9px 6px;
+    font-size: 9.5px;
+  }
+
+  .aero-footer .template-credit {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aero-bubble,
+  .aero-marquee-track {
+    animation: none;
+  }
+
+  .aero-marquee-track {
+    padding-left: 0;
+    white-space: normal;
+    line-height: 1.6;
+  }
+}
