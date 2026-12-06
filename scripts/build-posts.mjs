@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,6 +49,34 @@ const firstHeading = (body) => {
   return heading ? plainText(heading[1]) : "";
 };
 
+const localDate = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+};
+
+const gitDate = (fullPath) => {
+  try {
+    const repoRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
+      cwd: blogRoot,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    const relativeToRepo = path.relative(repoRoot, fullPath).split(path.sep).join("/");
+    const dates = execFileSync(
+      "git",
+      ["log", "--follow", "--format=%cs", "--", relativeToRepo],
+      { cwd: repoRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    )
+      .trim()
+      .split(/\r?\n/)
+      .filter(Boolean);
+
+    return dates.length ? dates[dates.length - 1] : "";
+  } catch {
+    return "";
+  }
+};
+
 const walk = async (dir) => {
   const entries = await readdir(dir, { withFileTypes: true });
   const files = [];
@@ -72,7 +101,7 @@ for (const fullPath of files) {
   const source = await readFile(fullPath, "utf8");
   const { data, body } = readFrontmatter(source);
   const relativeFile = path.relative(postsDir, fullPath).split(path.sep).join("/");
-  if (!data.date) throw new Error(`[posts] missing date: ${relativeFile}`);
+  const date = data.date || gitDate(fullPath) || localDate();
   const parts = relativeFile.split("/");
   const folder = parts.length > 1 ? parts.slice(0, -1).join("/") : "";
   const fallbackTitle = path.basename(relativeFile, path.extname(relativeFile)).replace(/^\d+[.\-_ ]*/, "");
@@ -88,7 +117,7 @@ for (const fullPath of files) {
   posts.push({
     slug,
     title,
-    date: data.date,
+    date,
     file: relativeFile,
     folder,
     reading: Number(data.reading) || Math.max(1, Math.ceil(body.length / 400)),

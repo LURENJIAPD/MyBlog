@@ -58,6 +58,8 @@ myblog/
 ├─ article.html
 ├─ about.html
 ├─ 404.html
+├─ POSTS.md            # 文章更新指南
+├─ package.json        # build:posts / watch:posts
 ├─ .nojekyll
 ├─ assets/
 │  ├─ css/
@@ -94,6 +96,8 @@ myblog/
 
 ### 1. 新建 Markdown
 
+更完整的操作步骤见根目录的 [POSTS.md](POSTS.md)。
+
 在目标文件夹下新建文件，例如 `posts/docker/docker-commands.md`。文件夹只负责组织文件，不会生成额外的分类配置；中文文件名也可以，但正式部署更推荐 ASCII 文件名。
 
 在文件顶部写 frontmatter：
@@ -101,7 +105,6 @@ myblog/
 ```markdown
 ---
 title: Docker 常用指令
-date: 2024-04-11
 slug: docker-commands
 reading: 8
 accent: "#5ce1e6"
@@ -123,7 +126,7 @@ npm run build:posts
 
 脚本会递归扫描 `posts/**/*.md`，生成 `posts/posts.json`，并把相对目录写入 `folder`。以后新增文章只需要改 Markdown，不需要手动维护 JSON。
 
-本地运行 `npm start` 时会自动先执行一次 `build:posts`；单独生成索引则用上面的命令。
+博客仓库根目录（`myblog/`）直接运行上面的命令即可。外层模板目录的 `npm start` 会先执行一次构建；两者不要混用。
 
 开发时如果想保存 Markdown 后自动重建索引，另开一个终端运行：
 
@@ -138,7 +141,7 @@ npm run watch:posts
 | 字段 | 说明 |
 |---|---|
 | `title` | 文章标题；不写时取第一个 `#` 标题 |
-| `date` | `YYYY-MM-DD`；不写时取文件修改日期 |
+| `date` | 可选；不写时取该文件第一次 Git 提交日期，未提交则用构建当天 |
 | `slug` | 可选别名，用于兼容旧的 `?post=` 链接；文章详情默认按文件路径定位 |
 | `reading` | 预计阅读时间，单位分钟；不写时按字数估算 |
 | `accent` | 文章封面的强调色 |
